@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://d34gdxsxtrukp" path="res://assets/player/PlayerRocket.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://dpc85sbod5e8k" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="PackedScene" uid="uid://cx740x0jiiv0s" path="res://scenes/enemies/enemy_basic.tscn" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 4.219409
@@ -26,3 +27,7 @@ texture = ExtResource("1_8afob")
 
 [node name="Enemy_basic" parent="." unique_id=1590967503 instance=ExtResource("3_gmlin")]
 position = Vector2(566, 175)
+rotation = 3.1415927
+
+[node name="Base" parent="." unique_id=1274384677 instance=ExtResource("4_lvxji")]
+position = Vector2(189, 205)
