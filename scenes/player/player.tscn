@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d34gdxsxtrukp" path="res://assets/player/PlayerRocket.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://dpc85sbod5e8k" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://2vqqsbrbrvu5" path="res://scripts/mainnode/mainnode.gd" id="1_p47bc"]
 [ext_resource type="PackedScene" uid="uid://cx740x0jiiv0s" path="res://scenes/enemies/enemy_basic.tscn" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
 
@@ -9,7 +10,13 @@
 radius = 4.219409
 height = 20.14346
 
-[node name="Node2D" type="Node2D" unique_id=1068645732]
+[sub_resource type="LabelSettings" id="LabelSettings_lvxji"]
+font_size = 67
+outline_size = 6
+outline_color = Color(1, 0.09411765, 1, 1)
+
+[node name="MainNode" type="Node2D" unique_id=1068645732]
+script = ExtResource("1_p47bc")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1297798164]
 position = Vector2(36.635, 41.695)
@@ -26,8 +33,21 @@ shape = SubResource("CapsuleShape2D_x7p2l")
 texture = ExtResource("1_8afob")
 
 [node name="Enemy_basic" parent="." unique_id=1590967503 instance=ExtResource("3_gmlin")]
-position = Vector2(566, 175)
+position = Vector2(566, 228)
 rotation = 3.1415927
 
 [node name="Base" parent="." unique_id=1274384677 instance=ExtResource("4_lvxji")]
 position = Vector2(189, 205)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=140369213]
+
+[node name="Destroy_base_message" type="Label" parent="CanvasLayer" unique_id=28807652]
+visible = false
+offset_left = 189.0
+offset_top = 256.0
+offset_right = 1011.0
+offset_bottom = 351.0
+text = "Your base was destroyed"
+label_settings = SubResource("LabelSettings_lvxji")
+
+[connection signal="destroyed" from="Base" to="." method="_on_base_destroyed"]

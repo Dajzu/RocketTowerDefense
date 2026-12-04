@@ -18,7 +18,10 @@ func _physics_process(delta: float) -> void:
 	
 	attack_cooldown -= delta
 	if target != null and attack_cooldown <= 0:
-		pass
+		target.take_damage(attack_damage)
+		attack_cooldown = attack_delay
+		
+	
 
 func take_damage(amount : float) -> void:
 	health -= amount
@@ -29,5 +32,3 @@ func take_damage(amount : float) -> void:
 
 func _on_attack_range_body_entered(body: Node2D) -> void:
 	target = body
-	if target.has_method("take_damage"):
-		target.take_damage(attack_damage)

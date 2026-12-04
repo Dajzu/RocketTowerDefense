@@ -16,7 +16,6 @@ var bullet_scene = preload("res://scenes/player/bullet.tscn")
 @onready var sprite : Sprite2D = $Sprite2D
 
 
-
 func _process(delta : float) -> void:
 	SetDirection()
 	if Input.is_action_pressed("Shoot") and shoot_cooldown <= 0:
