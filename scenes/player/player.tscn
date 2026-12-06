@@ -33,11 +33,11 @@ shape = SubResource("CapsuleShape2D_x7p2l")
 texture = ExtResource("1_8afob")
 
 [node name="Enemy_basic" parent="." unique_id=1590967503 instance=ExtResource("3_gmlin")]
-position = Vector2(566, 228)
+position = Vector2(884, 86)
 rotation = 3.1415927
 
-[node name="Base" parent="." unique_id=1274384677 instance=ExtResource("4_lvxji")]
-position = Vector2(189, 205)
+[node name="Base" parent="." unique_id=1274384677 groups=["buildings"] instance=ExtResource("4_lvxji")]
+position = Vector2(145, 320)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=140369213]
 

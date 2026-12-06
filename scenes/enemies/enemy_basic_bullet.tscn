@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cd2twl186dw6k"]
+
+[ext_resource type="Script" uid="uid://gq5svrmwp4xt" path="res://scripts/enemies/enemy_basic_bullet.gd" id="1_a8wb3"]
+[ext_resource type="Texture2D" uid="uid://c7g7v8u2u34t" path="res://assets/enemies/Enemy_Bullet.png" id="1_cmuhv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4csbk"]
+size = Vector2(6, 2)
+
+[node name="Enemy_Basic_Bullet" type="Area2D" unique_id=1103036239]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("1_a8wb3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1955254471]
+position = Vector2(-15, 0)
+shape = SubResource("RectangleShape2D_4csbk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1940819931]
+position = Vector2(-15, 0)
+texture = ExtResource("1_cmuhv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

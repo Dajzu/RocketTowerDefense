@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c8l21och8w8o8" path="res://assets/buildings/BaseV2.png" id="2_o6as2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6as2"]
-size = Vector2(77, 44.25)
+size = Vector2(161, 148)
 
 [node name="Base" type="StaticBody2D" unique_id=1274384677]
 collision_layer = 8
@@ -12,8 +12,9 @@ collision_mask = 0
 script = ExtResource("1_rp2fc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=724800082]
+scale = Vector2(2, 2)
 texture = ExtResource("2_o6as2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1167278331]
-position = Vector2(0.5, 12.125)
+position = Vector2(1.5, -5)
 shape = SubResource("RectangleShape2D_o6as2")
