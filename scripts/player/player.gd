@@ -3,7 +3,8 @@ class_name Player extends CharacterBody2D
 #Variables movement
 var cardinal_direction : Vector2 = Vector2.RIGHT
 var direction : Vector2 = Vector2.ZERO
-var move_speed : float = 150.0
+var move_speed : float = 200.0
+var acceleration : float = 125.0
 
 #Variables Shooting
 var shoot_delay : float = 0.5
@@ -25,9 +26,9 @@ func _process(delta : float) -> void:
 	shoot_cooldown -= delta
 
 #movement
-func _physics_process(_delta : float) -> void:
+func _physics_process(delta : float) -> void:
 	direction = Input.get_vector("Left", "Right", "Up", "Down")
-	velocity = direction * move_speed
+	velocity = velocity.move_toward(direction * move_speed, acceleration * delta)
 	move_and_slide()
 
 
