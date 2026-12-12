@@ -1,5 +1,8 @@
 class_name Player extends CharacterBody2D
 
+#Signals
+signal storage_changed(new_amount : int, new_storage_cap_amount : int)
+
 #Variables Movement
 var cardinal_direction : Vector2 = Vector2.RIGHT
 var direction : Vector2 = Vector2.ZERO
@@ -62,5 +65,15 @@ func Shoot() -> void:
 func collect_ore() -> bool:
 	if storage_current < storage_capacity:
 		storage_current += 1
+		storage_changed.emit(storage_current, storage_capacity)
 		return true
 	return false
+	
+
+
+func empty_player_storage(free_space : int) -> int:
+	var amount : int = mini(storage_current, free_space)
+	storage_current -= amount
+	storage_changed.emit(storage_current, storage_capacity)
+	return amount
+	

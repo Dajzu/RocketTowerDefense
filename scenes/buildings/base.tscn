@@ -4,7 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://c8l21och8w8o8" path="res://assets/buildings/BaseV2.png" id="2_o6as2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6as2"]
-size = Vector2(161, 148)
+size = Vector2(168, 167)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxjns"]
+size = Vector2(292, 280)
 
 [node name="Base" type="StaticBody2D" unique_id=1274384677]
 collision_layer = 8
@@ -16,5 +19,14 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_o6as2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1167278331]
-position = Vector2(1.5, -5)
+position = Vector2(0, -4.5)
 shape = SubResource("RectangleShape2D_o6as2")
+
+[node name="DepositArea" type="Area2D" parent="." unique_id=1730957366]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DepositArea" unique_id=1992345276]
+position = Vector2(5, -9)
+shape = SubResource("RectangleShape2D_qxjns")
+
+[connection signal="body_entered" from="DepositArea" to="." method="_on_deposit_area_body_entered"]

@@ -21,7 +21,7 @@ script = ExtResource("1_p47bc")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1297798164]
 position = Vector2(482, 401)
-collision_mask = 40
+collision_mask = 42
 script = ExtResource("1_dovo2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1643978445]
@@ -40,6 +40,7 @@ position_smoothing_speed = 2.0
 [node name="Enemy_basic" parent="." unique_id=1590967503 instance=ExtResource("3_gmlin")]
 position = Vector2(884, 86)
 rotation = 3.1415927
+collision_mask = 9
 
 [node name="Base" parent="." unique_id=1274384677 groups=["buildings"] instance=ExtResource("4_lvxji")]
 position = Vector2(145, 320)
@@ -55,7 +56,34 @@ offset_bottom = 351.0
 text = "Your base was destroyed"
 label_settings = SubResource("LabelSettings_lvxji")
 
+[node name="Player_storage" type="Label" parent="CanvasLayer" unique_id=385474490]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -141.0
+offset_top = -33.0
+offset_right = -11.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Player Storage: 0/5"
+
+[node name="Base_storage" type="Label" parent="CanvasLayer" unique_id=341894189]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -33.0
+offset_right = 64.0
+offset_bottom = -10.0
+grow_vertical = 0
+text = "Base Storage: 0/25"
+
 [node name="Stone1" parent="." unique_id=1717320295 instance=ExtResource("6_75vfm")]
 position = Vector2(772, 401)
 
+[connection signal="storage_changed" from="Player" to="." method="_on_player_storage_changed"]
 [connection signal="destroyed" from="Base" to="." method="_on_base_destroyed"]
+[connection signal="storage_changed" from="Base" to="." method="_on_base_storage_changed"]
