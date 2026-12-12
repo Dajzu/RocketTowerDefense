@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dldo88ecy7eyf"]
+
+[ext_resource type="Script" uid="uid://dhfadcsqsspfx" path="res://scripts/stones/stone_1.gd" id="1_a1r0h"]
+[ext_resource type="Texture2D" uid="uid://dgkvb6t7mwog6" path="res://assets/stones/Stone1testART.png" id="1_mryef"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mryef"]
+radius = 8.333334
+height = 20.666668
+
+[node name="Stone1" type="StaticBody2D" unique_id=1790431977]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_a1r0h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763826164]
+scale = Vector2(3, 3)
+shape = SubResource("CapsuleShape2D_mryef")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=338521041]
+texture = ExtResource("1_mryef")

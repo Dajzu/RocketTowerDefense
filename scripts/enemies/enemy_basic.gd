@@ -3,7 +3,7 @@ extends CharacterBody2D
 #variables
 var health : float = 5
 var direction : Vector2 = Vector2.LEFT
-var move_speed : float = 100.0
+var move_speed : float = 0.0
 
 #AttackVariables
 var attack_damage : float = 1
@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func take_damage(amount : float) -> void:
+func take_damage(amount : float, _direction : Vector2) -> void:
 	health -= amount
 	if health <= 0:
 		queue_free()

@@ -1,6 +1,6 @@
 class_name Player extends CharacterBody2D
 
-#Variables movement
+#Variables Movement
 var cardinal_direction : Vector2 = Vector2.RIGHT
 var direction : Vector2 = Vector2.ZERO
 var move_speed : float = 200.0
@@ -10,6 +10,9 @@ var acceleration : float = 125.0
 var shoot_delay : float = 0.5
 var shoot_cooldown : float = 0.0
 
+#Variables Storage
+var storage_capacity : int = 5
+var storage_current : int = 0
 
 #Variables scenes
 var bullet_scene = preload("res://scenes/player/bullet.tscn")
@@ -54,3 +57,10 @@ func Shoot() -> void:
 	get_parent().add_child(bullet_copy)
 	bullet_copy.global_position = global_position
 	bullet_copy.direction = cardinal_direction
+
+
+func collect_ore() -> bool:
+	if storage_current < storage_capacity:
+		storage_current += 1
+		return true
+	return false
