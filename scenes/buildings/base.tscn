@@ -30,3 +30,4 @@ position = Vector2(5, -9)
 shape = SubResource("RectangleShape2D_qxjns")
 
 [connection signal="body_entered" from="DepositArea" to="." method="_on_deposit_area_body_entered"]
+[connection signal="body_exited" from="DepositArea" to="." method="_on_deposit_area_body_exited"]

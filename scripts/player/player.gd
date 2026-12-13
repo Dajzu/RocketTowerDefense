@@ -76,4 +76,8 @@ func empty_player_storage(free_space : int) -> int:
 	storage_current -= amount
 	storage_changed.emit(storage_current, storage_capacity)
 	return amount
-	
+
+
+#Upgrade Functions
+func upgrade_shoot_delay() -> void:
+	shoot_delay *= 0.95

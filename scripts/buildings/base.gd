@@ -3,6 +3,8 @@ extends StaticBody2D
 #Signals
 signal destroyed
 signal storage_changed(new_amount : int,  new_storage_cap_amount : int)
+signal player_near_base
+signal player_left_base
 
 #variables
 var health : float = 10
@@ -30,4 +32,10 @@ func _on_deposit_area_body_entered(body: Node2D) -> void:
 		var amount : int = body.empty_player_storage(free_space)
 		storage_current += amount
 		storage_changed.emit(storage_current, storage_capacity)
+		player_near_base.emit()
 		print("Base storage: ", storage_current)
+
+
+func _on_deposit_area_body_exited(body: Node2D) -> void:
+	if body.has_method("empty_player_storage"):
+		player_left_base.emit()
