@@ -99,6 +99,24 @@ offset_bottom = 73.0
 text = "Attack speed"
 metadata/_edit_lock_ = true
 
+[node name="Player_capacity_increase_button" type="Button" parent="CanvasLayer" unique_id=483793938]
+visible = false
+offset_left = 215.0
+offset_top = 40.0
+offset_right = 317.0
+offset_bottom = 73.0
+text = "Player Capacity"
+metadata/_edit_lock_ = true
+
+[node name="Base_storage_capacity_increase_button" type="Button" parent="CanvasLayer" unique_id=690674162]
+visible = false
+offset_left = 370.0
+offset_top = 40.0
+offset_right = 543.0
+offset_bottom = 73.0
+text = "Base capacity"
+metadata/_edit_lock_ = true
+
 [node name="Stone1" parent="." unique_id=1717320295 instance=ExtResource("6_75vfm")]
 position = Vector2(772, 401)
 
@@ -108,3 +126,5 @@ position = Vector2(772, 401)
 [connection signal="player_near_base" from="Base" to="." method="_on_base_player_near_base"]
 [connection signal="storage_changed" from="Base" to="." method="_on_base_storage_changed"]
 [connection signal="pressed" from="CanvasLayer/Attack_speed_button" to="." method="_on_attack_speed_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Player_capacity_increase_button" to="." method="_on_player_capacity_increase_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Base_storage_capacity_increase_button" to="." method="_on_base_storage_capacity_increase_button_pressed"]

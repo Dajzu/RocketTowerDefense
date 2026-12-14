@@ -11,8 +11,9 @@ var health : float = 10
 var is_destroyed : bool = false
 
 #variables storage
-var storage_capacity : int = 8
+var storage_capacity : int = 25
 var storage_current : int = 0
+var storage_levels : Array[int] = [25, 50, 100, 250, 500, 750, 1000]
 
 func _ready():
 	pass
@@ -39,3 +40,8 @@ func _on_deposit_area_body_entered(body: Node2D) -> void:
 func _on_deposit_area_body_exited(body: Node2D) -> void:
 	if body.has_method("empty_player_storage"):
 		player_left_base.emit()
+
+
+func upgrade_base_storage_capacity(level : int) -> void:
+	storage_capacity = storage_levels[level]
+	storage_changed.emit(storage_current, storage_capacity)

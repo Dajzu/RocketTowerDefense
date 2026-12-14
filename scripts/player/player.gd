@@ -16,6 +16,7 @@ var shoot_cooldown : float = 0.0
 #Variables Storage
 var storage_capacity : int = 5
 var storage_current : int = 0
+var storage_levels : Array[int] = [5, 25, 50, 100, 250, 500, 1000]
 
 #Variables scenes
 var bullet_scene = preload("res://scenes/player/bullet.tscn")
@@ -58,7 +59,7 @@ func SetDirection() -> void:
 func Shoot() -> void:
 	var bullet_copy = bullet_scene.instantiate()
 	get_parent().add_child(bullet_copy)
-	bullet_copy.global_position = global_position
+	bullet_copy.global_position = global_position + cardinal_direction * 20
 	bullet_copy.direction = cardinal_direction
 
 
@@ -81,3 +82,8 @@ func empty_player_storage(free_space : int) -> int:
 #Upgrade Functions
 func upgrade_shoot_delay() -> void:
 	shoot_delay *= 0.95
+
+
+func upgrade_storage_capacity(level : int) -> void:
+	storage_capacity = storage_levels[level]
+	storage_changed.emit(storage_current, storage_capacity)
