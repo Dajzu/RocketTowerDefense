@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cx740x0jiiv0s" path="res://scenes/enemies/enemy_basic.tscn" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
 [ext_resource type="PackedScene" uid="uid://dldo88ecy7eyf" path="res://scenes/stones/stone1.tscn" id="6_75vfm"]
+[ext_resource type="Script" uid="uid://cjwhj8k7va64r" path="res://scripts/enemy_spawner.gd" id="7_0owmy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 4.219409
@@ -38,7 +39,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 2.0
 
 [node name="Enemy_basic" parent="." unique_id=1590967503 instance=ExtResource("3_gmlin")]
-position = Vector2(884, 86)
+position = Vector2(1195, 534)
 rotation = 3.1415927
 collision_mask = 9
 
@@ -120,6 +121,18 @@ metadata/_edit_lock_ = true
 [node name="Stone1" parent="." unique_id=1717320295 instance=ExtResource("6_75vfm")]
 position = Vector2(772, 401)
 
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=474543880]
+script = ExtResource("7_0owmy")
+
+[node name="SpawnTimer" type="Timer" parent="EnemySpawner" unique_id=1742446268]
+wait_time = 3.0
+autostart = true
+
+[node name="BossTimer" type="Timer" parent="EnemySpawner" unique_id=1097802197]
+wait_time = 300.0
+one_shot = true
+autostart = true
+
 [connection signal="storage_changed" from="Player" to="." method="_on_player_storage_changed"]
 [connection signal="destroyed" from="Base" to="." method="_on_base_destroyed"]
 [connection signal="player_left_base" from="Base" to="." method="_on_base_player_left_base"]
@@ -128,3 +141,5 @@ position = Vector2(772, 401)
 [connection signal="pressed" from="CanvasLayer/Attack_speed_button" to="." method="_on_attack_speed_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Player_capacity_increase_button" to="." method="_on_player_capacity_increase_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Base_storage_capacity_increase_button" to="." method="_on_base_storage_capacity_increase_button_pressed"]
+[connection signal="timeout" from="EnemySpawner/SpawnTimer" to="EnemySpawner" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="EnemySpawner/BossTimer" to="EnemySpawner" method="_on_boss_timer_timeout"]

@@ -18,6 +18,7 @@ var storage_capacity : int = 5
 var storage_current : int = 0
 var storage_levels : Array[int] = [5, 25, 50, 100, 250, 500, 1000]
 
+
 #Variables scenes
 var bullet_scene = preload("res://scenes/player/bullet.tscn")
 

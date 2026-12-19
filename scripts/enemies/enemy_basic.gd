@@ -3,7 +3,11 @@ extends CharacterBody2D
 #variables
 var health : float = 5
 var direction : Vector2 = Vector2.LEFT
-var move_speed : float = 0.0
+var move_speed : float = 100.0
+
+#MoveVariables
+var wander_speed : float = 75.0
+var attack_speed : float = 125.0
 
 #AttackVariables
 var attack_damage : float = 1
@@ -14,24 +18,37 @@ var target = null
 #FindingTargetVariables
 var closest_building = null
 var closest_distance : float = INF
-var stop_distance : float = 120.0
+var stop_distance : float = 200.0
+
+#States
+var state : String = "Wander"
 
 #Variables scenes
 var bullet_scene = preload("res://scenes/enemies/enemy_basic_bullet.tscn")
 
 
 func _physics_process(delta: float) -> void:
-	velocity = direction * move_speed
+	if target != null and not is_instance_valid(target):
+		state = "Wander"
+		target = null
+		direction = (closest_building.global_position - global_position).normalized()
+	
+	if state == "Wander":
+		velocity = direction * wander_speed
+	elif state == "Attack":
+		direction = (target.global_position - global_position).normalized()
+		velocity = direction * attack_speed
+	
 	attack_cooldown -= delta
-
-	if closest_building != null:
-		var distance = global_position.distance_to(closest_building.global_position)
+	
+	if target != null:
+		var distance = global_position.distance_to(target.global_position)
 		if distance <= stop_distance:
 			velocity = Vector2.ZERO
 			if attack_cooldown <= 0:
 				shoot()
 				attack_cooldown = attack_delay
-	
+	rotation = direction.angle()
 	move_and_slide()
 
 
@@ -64,4 +81,17 @@ func shoot() -> void:
 	var bullet_copy = bullet_scene.instantiate()
 	get_parent().add_child(bullet_copy)
 	bullet_copy.global_position = global_position
-	bullet_copy.direction = (closest_building.global_position - global_position).normalized()
+	bullet_copy.direction = (target.global_position - global_position).normalized()
+
+
+func _on_notice_range_body_entered(body: Node2D) -> void:
+	if target != null:
+		var new_distance = global_position.distance_to(body.global_position)
+		var current_distance = global_position.distance_to(target.global_position)
+		if new_distance >= current_distance:
+			return
+
+	print("Noticed: ", body.name)
+	state = "Attack"
+	target = body
+	direction = (target.global_position - global_position).normalized()
