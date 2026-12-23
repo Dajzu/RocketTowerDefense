@@ -7,7 +7,7 @@ signal player_near_base
 signal player_left_base
 
 #variables
-var health : float = 10
+var health : float = 100000
 var is_destroyed : bool = false
 
 #variables storage

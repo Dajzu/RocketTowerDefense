@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cx238ytc2qbkb"]
+
+[ext_resource type="Script" uid="uid://bckrlt3adj64f" path="res://scripts/buildings/turrets/turret_ghost_1.gd" id="1_yjigv"]
+[ext_resource type="Texture2D" uid="uid://cg48yev6bgjai" path="res://icon.svg" id="2_yjigv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yjigv"]
+size = Vector2(370.00003, 340.00003)
+
+[node name="TurretGhost1" type="Area2D" unique_id=1526568824]
+collision_layer = 0
+collision_mask = 168
+script = ExtResource("1_yjigv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1594396075]
+texture = ExtResource("2_yjigv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1139638580]
+position = Vector2(-5.000018, -9.999979)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_yjigv")

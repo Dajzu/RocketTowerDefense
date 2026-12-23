@@ -28,9 +28,10 @@ var bullet_scene = preload("res://scenes/enemies/enemy_basic_bullet.tscn")
 
 
 func _physics_process(delta: float) -> void:
-	if target != null and not is_instance_valid(target):
+	if state == "Attack" and not is_instance_valid(target):
 		state = "Wander"
 		target = null
+		find_closest_building()
 		direction = (closest_building.global_position - global_position).normalized()
 	
 	if state == "Wander":
@@ -64,6 +65,7 @@ func _ready() -> void:
 
 
 func find_closest_building() -> Node2D:
+	closest_distance = INF
 	var buildings = get_tree().get_nodes_in_group("buildings")
 	for building in buildings:
 		var distance = global_position.distance_to(building.global_position)

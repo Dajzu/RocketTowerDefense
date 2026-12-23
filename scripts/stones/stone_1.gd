@@ -18,7 +18,7 @@ func take_damage(_amount : float, direction : Vector2) -> void:
 		
 		#spawn ore
 		var ore_copy = ore_scene.instantiate()
-		get_parent().add_child(ore_copy)
+		get_parent().add_child.call_deferred(ore_copy)
 		
 		#spawn ore in different distance and angle
 		var angle : float = randf_range(deg_to_rad(-45), deg_to_rad(45))

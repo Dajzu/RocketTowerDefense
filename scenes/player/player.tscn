@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
 [ext_resource type="PackedScene" uid="uid://dldo88ecy7eyf" path="res://scenes/stones/stone1.tscn" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://cjwhj8k7va64r" path="res://scripts/enemy_spawner.gd" id="7_0owmy"]
+[ext_resource type="PackedScene" uid="uid://bl14aa4hfd0sl" path="res://scenes/buildings/turrets/turret1.tscn" id="8_qek5x"]
+[ext_resource type="PackedScene" uid="uid://cx238ytc2qbkb" path="res://scenes/buildings/turrets/turret_ghost1.tscn" id="9_5gtgg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 4.219409
@@ -35,6 +37,7 @@ shape = SubResource("CapsuleShape2D_x7p2l")
 texture = ExtResource("1_8afob")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1758587564]
+zoom = Vector2(0.9, 0.9)
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
 
@@ -133,6 +136,13 @@ wait_time = 300.0
 one_shot = true
 autostart = true
 
+[node name="TurretBody1" parent="." unique_id=1241782961 instance=ExtResource("8_qek5x")]
+position = Vector2(490, 547)
+
+[node name="TurretGhost1" parent="." unique_id=1526568824 instance=ExtResource("9_5gtgg")]
+position = Vector2(878, 199)
+scale = Vector2(0.2, 0.2)
+
 [connection signal="storage_changed" from="Player" to="." method="_on_player_storage_changed"]
 [connection signal="destroyed" from="Base" to="." method="_on_base_destroyed"]
 [connection signal="player_left_base" from="Base" to="." method="_on_base_player_left_base"]
@@ -143,3 +153,4 @@ autostart = true
 [connection signal="pressed" from="CanvasLayer/Base_storage_capacity_increase_button" to="." method="_on_base_storage_capacity_increase_button_pressed"]
 [connection signal="timeout" from="EnemySpawner/SpawnTimer" to="EnemySpawner" method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="EnemySpawner/BossTimer" to="EnemySpawner" method="_on_boss_timer_timeout"]
+[connection signal="build_mode_changed" from="TurretGhost1" to="Player" method="_on_turret_ghost_1_build_mode_changed"]

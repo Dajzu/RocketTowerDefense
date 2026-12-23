@@ -18,6 +18,8 @@ var storage_capacity : int = 5
 var storage_current : int = 0
 var storage_levels : Array[int] = [5, 25, 50, 100, 250, 500, 1000]
 
+#GhostBuildingTurret
+var is_building : bool = false
 
 #Variables scenes
 var bullet_scene = preload("res://scenes/player/bullet.tscn")
@@ -27,7 +29,7 @@ var bullet_scene = preload("res://scenes/player/bullet.tscn")
 
 func _process(delta : float) -> void:
 	SetDirection()
-	if Input.is_action_pressed("Shoot") and shoot_cooldown <= 0:
+	if Input.is_action_pressed("Shoot") and shoot_cooldown <= 0 and not is_building: 
 		Shoot()
 		shoot_cooldown = shoot_delay
 	
@@ -78,6 +80,10 @@ func empty_player_storage(free_space : int) -> int:
 	storage_current -= amount
 	storage_changed.emit(storage_current, storage_capacity)
 	return amount
+
+
+func _on_turret_ghost_1_build_mode_changed(is_building_now: bool) -> void:
+	is_building = is_building_now
 
 
 #Upgrade Functions
