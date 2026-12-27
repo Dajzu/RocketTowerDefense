@@ -3,11 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d34gdxsxtrukp" path="res://assets/player/PlayerRocket.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://dpc85sbod5e8k" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://2vqqsbrbrvu5" path="res://scripts/mainnode/mainnode.gd" id="1_p47bc"]
-[ext_resource type="PackedScene" uid="uid://cx740x0jiiv0s" path="res://scenes/enemies/enemy_basic.tscn" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
 [ext_resource type="PackedScene" uid="uid://dldo88ecy7eyf" path="res://scenes/stones/stone1.tscn" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://cjwhj8k7va64r" path="res://scripts/enemy_spawner.gd" id="7_0owmy"]
-[ext_resource type="PackedScene" uid="uid://bl14aa4hfd0sl" path="res://scenes/buildings/turrets/turret1.tscn" id="8_qek5x"]
 [ext_resource type="PackedScene" uid="uid://cx238ytc2qbkb" path="res://scenes/buildings/turrets/turret_ghost1.tscn" id="9_5gtgg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
@@ -40,11 +38,6 @@ texture = ExtResource("1_8afob")
 zoom = Vector2(0.9, 0.9)
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
-
-[node name="Enemy_basic" parent="." unique_id=1590967503 instance=ExtResource("3_gmlin")]
-position = Vector2(1195, 534)
-rotation = 3.1415927
-collision_mask = 9
 
 [node name="Base" parent="." unique_id=1274384677 groups=["buildings"] instance=ExtResource("4_lvxji")]
 position = Vector2(145, 320)
@@ -136,11 +129,8 @@ wait_time = 300.0
 one_shot = true
 autostart = true
 
-[node name="TurretBody1" parent="." unique_id=1241782961 instance=ExtResource("8_qek5x")]
-position = Vector2(490, 547)
-
 [node name="TurretGhost1" parent="." unique_id=1526568824 instance=ExtResource("9_5gtgg")]
-position = Vector2(878, 199)
+position = Vector2(804.00006, 164.99998)
 scale = Vector2(0.2, 0.2)
 
 [connection signal="storage_changed" from="Player" to="." method="_on_player_storage_changed"]

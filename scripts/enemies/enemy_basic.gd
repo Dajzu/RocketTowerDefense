@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 #variables
-var health : float = 5
+var health : float = 3
 var direction : Vector2 = Vector2.LEFT
 var move_speed : float = 100.0
 
