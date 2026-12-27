@@ -6,14 +6,19 @@ signal storage_changed(new_amount : int, new_storage_cap_amount : int)
 #Variables Movement
 var cardinal_direction : Vector2 = Vector2.RIGHT
 var direction : Vector2 = Vector2.ZERO
-var move_speed : float = 200.0
+var move_speed : float = 175.0
 var acceleration : float = 100.0
-var boost : float = 15.0
+var boost : float = 10.0
 var boost_acceleration : float = 135.0
 var boost_heat : float = 0.0
 var overheated : bool = false
-var dash_speed : float = 100.0
-var dash_acceleration : float = 200.0
+
+#Dash Variables
+var dash_speed : float = 300.0
+var dash_duration : float = 0.1
+var dash_time_left : float = 0.0
+var dash_delay : float = 5.0
+var dash_cooldown : float = 0.0
 
 #Variables Shooting
 var shoot_delay : float = 0.5
@@ -39,6 +44,8 @@ func _process(delta : float) -> void:
 		shoot_cooldown = shoot_delay
 	
 	shoot_cooldown -= delta
+	dash_cooldown -= delta
+	
 
 
 #movement
@@ -47,30 +54,37 @@ func _physics_process(delta : float) -> void:
 	
 	direction = global_position.direction_to(get_global_mouse_position())
 	
-	if Input.is_action_pressed("Movement"):
-		if Input.is_action_pressed("Boost") and boost_heat <= 2 and not overheated:
-			velocity = velocity.move_toward(direction * move_speed * boost, boost_acceleration * delta)
-			boost_heat += delta
+	Dash(delta)
+	if dash_time_left <= 0:
+		if Input.is_action_pressed("Movement"):
+			if Input.is_action_pressed("Boost") and boost_heat <= 2 and not overheated:
+				velocity = velocity.move_toward(direction * move_speed * boost, boost_acceleration * delta)
+				boost_heat += delta
+			else:
+				velocity = velocity.move_toward(direction * move_speed, acceleration * delta)
+				boost_heat = maxf(boost_heat - delta, 0)
 		else:
-			velocity = velocity.move_toward(direction * move_speed, acceleration * delta)
+			velocity = velocity.lerp(Vector2.ZERO, 1.5 * delta) #Number inside makes you slow down
 			boost_heat = maxf(boost_heat - delta, 0)
-	else:
-		velocity = velocity.lerp(Vector2.ZERO, 1.5 * delta) #Number inside makes you slow down
-		boost_heat = maxf(boost_heat - delta, 0)
 	
 	if boost_heat >= 2:
 		overheated = true
 	elif boost_heat <= 0:
 		overheated = false
 	
-	Dash(delta)
 	move_and_slide()
 
 
-#teleport = dash
+#Dash
 func Dash(delta : float) -> void:
-	if Input.is_action_just_pressed("Dash"):
-		velocity = velocity.move_toward(direction * move_speed * boost, dash_acceleration * delta)
+		if Input.is_action_just_pressed("Dash") and dash_cooldown <= 0:
+			velocity += direction * dash_speed
+			dash_time_left = dash_duration
+			dash_cooldown = dash_delay
+		elif dash_time_left > 0:
+			dash_time_left -= delta
+			if dash_time_left <= 0:
+				velocity = velocity.limit_length(300)
 
 #Shooting
 func Shoot() -> void:
