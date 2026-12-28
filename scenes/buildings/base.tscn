@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c3avtoqhrc3gu" path="res://scripts/buildings/base.gd" id="1_rp2fc"]
 [ext_resource type="Texture2D" uid="uid://c8l21och8w8o8" path="res://assets/buildings/BaseV2.png" id="2_o6as2"]
+[ext_resource type="Script" uid="uid://ch714q4jkentj" path="res://scripts/health_component.gd" id="3_qxjns"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6as2"]
 size = Vector2(168, 167)
@@ -28,6 +29,11 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DepositArea" unique_id=1992345276]
 position = Vector2(5, -9)
 shape = SubResource("RectangleShape2D_qxjns")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1704243811]
+script = ExtResource("3_qxjns")
+max_health = 100000.0
+metadata/_custom_type_script = "uid://ch714q4jkentj"
 
 [connection signal="body_entered" from="DepositArea" to="." method="_on_deposit_area_body_entered"]
 [connection signal="body_exited" from="DepositArea" to="." method="_on_deposit_area_body_exited"]

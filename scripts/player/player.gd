@@ -3,22 +3,28 @@ class_name Player extends CharacterBody2D
 #Signals
 signal storage_changed(new_amount : int, new_storage_cap_amount : int)
 
+
 #Variables Movement
 var cardinal_direction : Vector2 = Vector2.RIGHT
 var direction : Vector2 = Vector2.ZERO
 var move_speed : float = 175.0
 var acceleration : float = 100.0
+
+#Boost Variables
 var boost : float = 10.0
 var boost_acceleration : float = 135.0
 var boost_heat : float = 0.0
 var overheated : bool = false
+var heat_limit : float = 2.0
+@onready var boost_bar : ProgressBar = $CanvasLayer/BoostBar
 
 #Dash Variables
-var dash_speed : float = 300.0
+var dash_speed : float = 250.0
 var dash_duration : float = 0.1
 var dash_time_left : float = 0.0
 var dash_delay : float = 5.0
 var dash_cooldown : float = 0.0
+@onready var dash_bar : ProgressBar = $CanvasLayer/DashBar
 
 #Variables Shooting
 var shoot_delay : float = 0.5
@@ -37,6 +43,11 @@ var bullet_scene = preload("res://scenes/player/bullet.tscn")
 
 @onready var sprite : Sprite2D = $Sprite2D
 
+#Health System
+@onready var health_component : HealthComponent = $HealthComponent
+@onready var health_bar : ProgressBar = $CanvasLayer/HealthBar
+@onready var health_label : Label = $CanvasLayer/HealthBar/HealthLabel
+
 
 func _process(delta : float) -> void:
 	if Input.is_action_pressed("Shoot") and shoot_cooldown <= 0 and not is_building: 
@@ -45,8 +56,10 @@ func _process(delta : float) -> void:
 	
 	shoot_cooldown -= delta
 	dash_cooldown -= delta
+	dash_bar.value = dash_delay - dash_cooldown
+	boost_bar.value = boost_heat
 	
-
+	boost_bar.modulate = Color.WHITE.lerp(Color.RED, boost_heat / heat_limit)
 
 #movement
 func _physics_process(delta : float) -> void:
@@ -57,7 +70,7 @@ func _physics_process(delta : float) -> void:
 	Dash(delta)
 	if dash_time_left <= 0:
 		if Input.is_action_pressed("Movement"):
-			if Input.is_action_pressed("Boost") and boost_heat <= 2 and not overheated:
+			if Input.is_action_pressed("Boost") and boost_heat <= heat_limit and not overheated:
 				velocity = velocity.move_toward(direction * move_speed * boost, boost_acceleration * delta)
 				boost_heat += delta
 			else:
@@ -67,7 +80,7 @@ func _physics_process(delta : float) -> void:
 			velocity = velocity.lerp(Vector2.ZERO, 1.5 * delta) #Number inside makes you slow down
 			boost_heat = maxf(boost_heat - delta, 0)
 	
-	if boost_heat >= 2:
+	if boost_heat >= heat_limit:
 		overheated = true
 	elif boost_heat <= 0:
 		overheated = false
@@ -84,7 +97,7 @@ func Dash(delta : float) -> void:
 		elif dash_time_left > 0:
 			dash_time_left -= delta
 			if dash_time_left <= 0:
-				velocity = velocity.limit_length(300)
+				velocity = velocity.limit_length(250)
 
 #Shooting
 func Shoot() -> void:
@@ -95,6 +108,30 @@ func Shoot() -> void:
 	bullet_copy.speed += velocity.length()
 	bullet_copy.max_speed += velocity.length()
 
+
+func _ready() -> void:
+	#Health
+	health_component.death.connect(_on_death)
+	health_component.health_changed.connect(_on_health_changed)
+	_on_health_changed(health_component.health, health_component.max_health)
+	#Dash
+	dash_bar.max_value = dash_delay
+	#Boost
+	boost_bar.max_value = heat_limit
+
+
+func take_damage(amount : float, _direction : Vector2) -> void:
+	health_component.take_damage(amount)
+	take_damage_flash()
+
+
+func _on_death() -> void:
+	get_tree().reload_current_scene.call_deferred()
+
+func _on_health_changed(new_health : float, max_health : float) -> void:
+	health_bar.max_value = max_health
+	health_bar.value = new_health
+	health_label.text = "%d / %d" % [new_health, max_health]
 
 func collect_ore() -> bool:
 	if storage_current < storage_capacity:
@@ -114,6 +151,11 @@ func empty_player_storage(free_space : int) -> int:
 
 func _on_turret_ghost_1_build_mode_changed(is_building_now: bool) -> void:
 	is_building = is_building_now
+
+
+func take_damage_flash() -> void:
+	sprite.modulate = Color.RED
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.2)
 
 
 #Upgrade Functions

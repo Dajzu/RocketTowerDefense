@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 #variables
-var health : float = 3
 var direction : Vector2 = Vector2.LEFT
 var move_speed : float = 100.0
 
@@ -25,7 +24,7 @@ var state : String = "Wander"
 
 #Variables scenes
 var bullet_scene = preload("res://scenes/enemies/enemy_basic_bullet.tscn")
-
+@onready var health_component : HealthComponent = $HealthComponent
 
 func _physics_process(delta: float) -> void:
 	if state == "Attack" and not is_instance_valid(target):
@@ -54,15 +53,14 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(amount : float, _direction : Vector2) -> void:
-	health -= amount
-	if health <= 0:
-		queue_free()
+	health_component.take_damage(amount)
 
 
 func _ready() -> void:
 	print(find_closest_building())
 	direction = (closest_building.global_position - global_position).normalized()
-
+	health_component.death.connect(queue_free)
+	
 
 func find_closest_building() -> Node2D:
 	closest_distance = INF

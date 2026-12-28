@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dpc85sbod5e8k" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://2vqqsbrbrvu5" path="res://scripts/mainnode/mainnode.gd" id="1_p47bc"]
 [ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://ch714q4jkentj" path="res://scripts/health_component.gd" id="4_qek5x"]
 [ext_resource type="PackedScene" uid="uid://dldo88ecy7eyf" path="res://scenes/stones/stone1.tscn" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://cjwhj8k7va64r" path="res://scripts/enemy_spawner.gd" id="7_0owmy"]
 [ext_resource type="PackedScene" uid="uid://cx238ytc2qbkb" path="res://scenes/buildings/turrets/turret_ghost1.tscn" id="9_5gtgg"]
@@ -11,6 +12,21 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 4.219409
 height = 20.14346
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fm80t"]
+bg_color = Color(0.28019097, 0.032740492, 0.07158462, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_je7p5"]
+bg_color = Color(0.6981729, 0.12041683, 0.18948871, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gx1jg"]
+bg_color = Color(0.03338019, 0.23377734, 0.28750283, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h17s1"]
+bg_color = Color(0.11202825, 0.47320884, 0.5402086, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qek5x"]
+bg_color = Color(0.6956537, 0.5572025, 0.12213691, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_lvxji"]
 font_size = 67
@@ -38,6 +54,48 @@ texture = ExtResource("1_8afob")
 zoom = Vector2(0.9, 0.9)
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
+
+[node name="HealthComponent" type="Node" parent="Player" unique_id=710285636]
+script = ExtResource("4_qek5x")
+metadata/_custom_type_script = "uid://ch714q4jkentj"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1763978350]
+
+[node name="HealthBar" type="ProgressBar" parent="Player/CanvasLayer" unique_id=1586389377]
+offset_left = 990.0
+offset_top = 551.0
+offset_right = 1146.0
+offset_bottom = 578.0
+theme_override_styles/background = SubResource("StyleBoxFlat_fm80t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_je7p5")
+show_percentage = false
+metadata/_edit_lock_ = true
+
+[node name="HealthLabel" type="Label" parent="Player/CanvasLayer/HealthBar" unique_id=1347548934]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 27.0
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="DashBar" type="ProgressBar" parent="Player/CanvasLayer" unique_id=609234653]
+offset_left = 990.0
+offset_top = 583.0
+offset_right = 1146.0
+offset_bottom = 597.0
+theme_override_styles/background = SubResource("StyleBoxFlat_gx1jg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h17s1")
+show_percentage = false
+metadata/_edit_lock_ = true
+
+[node name="BoostBar" type="ProgressBar" parent="Player/CanvasLayer" unique_id=1033739368]
+offset_left = 990.0
+offset_top = 602.0
+offset_right = 1146.0
+offset_bottom = 616.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_qek5x")
+show_percentage = false
+metadata/_edit_lock_ = true
 
 [node name="Base" parent="." unique_id=1274384677 groups=["buildings"] instance=ExtResource("4_lvxji")]
 position = Vector2(145, 320)

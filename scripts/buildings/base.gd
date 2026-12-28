@@ -7,25 +7,24 @@ signal player_near_base
 signal player_left_base
 
 #variables
-var health : float = 100000
 var is_destroyed : bool = false
-
+@onready var health_component : HealthComponent = $HealthComponent
 #variables storage
 var storage_capacity : int = 25
 var storage_current : int = 0
 var storage_levels : Array[int] = [25, 50, 100, 250, 500, 750, 1000]
 
 func _ready():
-	pass
+	health_component.death.connect(_on_death)
 
-func take_damage(amount : float) -> void:
+func take_damage(amount : float, _direction : Vector2) -> void:
 	if is_destroyed == false:
-		health -= amount
-		if health <= 0:
-			destroyed.emit()
-			is_destroyed = true
-		print(health)
+		health_component.take_damage(amount)
+		print(health_component.health)
 
+func _on_death() -> void:
+	is_destroyed = true
+	destroyed.emit()
 
 func _on_deposit_area_body_entered(body: Node2D) -> void:
 	if body.has_method("empty_player_storage"):
