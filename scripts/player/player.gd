@@ -86,6 +86,7 @@ func _physics_process(delta : float) -> void:
 		overheated = false
 	
 	move_and_slide()
+	update_flame()
 
 
 #Dash
@@ -166,3 +167,11 @@ func upgrade_shoot_delay() -> void:
 func upgrade_storage_capacity(level : int) -> void:
 	storage_capacity = storage_levels[level]
 	storage_changed.emit(storage_current, storage_capacity)
+
+#Animations
+func update_flame():
+	if Input.is_action_pressed("Movement"):
+		$Flame.visible = true
+		$Flame.play("fly")
+	else:
+		$Flame.visible = false

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://d34gdxsxtrukp" path="res://assets/player/PlayerRocket.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://dpc85sbod5e8k" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://2vqqsbrbrvu5" path="res://scripts/mainnode/mainnode.gd" id="1_p47bc"]
+[ext_resource type="Texture2D" uid="uid://dus2jsv6qjluf" path="res://assets/player/FlameMovement.png" id="4_5gtgg"]
 [ext_resource type="PackedScene" uid="uid://vgw3dtvagdnb" path="res://scenes/buildings/base.tscn" id="4_lvxji"]
 [ext_resource type="Script" uid="uid://ch714q4jkentj" path="res://scripts/health_component.gd" id="4_qek5x"]
 [ext_resource type="PackedScene" uid="uid://dldo88ecy7eyf" path="res://scenes/stones/stone1.tscn" id="6_75vfm"]
@@ -12,6 +13,42 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 4.219409
 height = 20.14346
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h17s1"]
+atlas = ExtResource("4_5gtgg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
+atlas = ExtResource("4_5gtgg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
+atlas = ExtResource("4_5gtgg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx1jg"]
+atlas = ExtResource("4_5gtgg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qek5x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h17s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_je7p5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm80t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx1jg")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fm80t"]
 bg_color = Color(0.28019097, 0.032740492, 0.07158462, 1)
@@ -54,6 +91,14 @@ texture = ExtResource("1_8afob")
 zoom = Vector2(0.9, 0.9)
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
+
+[node name="Flame" type="AnimatedSprite2D" parent="Player" unique_id=1455337477]
+visible = false
+position = Vector2(-23, -0.025)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_qek5x")
+animation = &"fly"
+frame_progress = 0.14459789
 
 [node name="HealthComponent" type="Node" parent="Player" unique_id=710285636]
 script = ExtResource("4_qek5x")
